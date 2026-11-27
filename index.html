@@ -98,7 +98,7 @@ button:disabled{opacity:.35;cursor:default}
 }
 
 
-#driveCombat{display:none;position:fixed;right:14px;top:14px;z-index:9;min-width:205px;max-width:260px;padding:11px 13px;border-radius:12px;background:#101b2be8;border:1px solid #8eb9df88;color:#fff;font:600 13px/1.45 system-ui;white-space:pre-line;backdrop-filter:blur(8px);pointer-events:none}#driveFeed{color:#ffd58a;font-weight:700;margin-top:6px}#driveExit{display:none;position:fixed;right:14px;bottom:18px;z-index:8;background:#17283bdd;border:1px solid #b8d9f2;color:#fff;padding:11px 14px}#driveBackMenu{display:none;position:fixed;left:14px;bottom:18px;z-index:30;background:#174b86;border:2px solid #d4eaff;color:#fff;padding:12px 18px;border-radius:10px;font:bold 14px system-ui;cursor:pointer;box-shadow:0 3px 12px #0008}#driveBackMenu:hover{background:#246bb5}#driveSwitchCar{display:none;position:fixed;right:14px;bottom:76px;z-index:8;background:#263f70;border:1px solid #b8d9f2;color:#fff;padding:11px 14px;border-radius:10px;font-weight:bold;cursor:pointer}#driveHud{display:none;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:7;color:#fff;background:#101b2bdc;border:1px solid #8eb9df66;border-radius:14px;padding:10px 18px;text-align:center;min-width:190px;backdrop-filter:blur(8px);font-weight:bold;text-shadow:0 2px 4px #000}
+#driveCombat{display:none;position:fixed;right:14px;top:14px;z-index:9;min-width:205px;max-width:260px;padding:11px 13px;border-radius:12px;background:#101b2be8;border:1px solid #8eb9df88;color:#fff;font:600 13px/1.45 system-ui;white-space:pre-line;backdrop-filter:blur(8px);pointer-events:none}#driveFeed{color:#ffd58a;font-weight:700;margin-top:6px}#driveExit{display:none;position:fixed;right:14px;bottom:18px;z-index:8;background:#17283bdd;border:1px solid #b8d9f2;color:#fff;padding:11px 14px}#driveInteriorToggle{display:none;position:fixed;right:14px;bottom:134px;z-index:8;background:#245b78;border:1px solid #b8d9f2;color:#fff;padding:11px 14px;border-radius:10px;font-weight:bold;cursor:pointer}#driveBackMenu{display:none;position:fixed;left:14px;bottom:18px;z-index:30;background:#174b86;border:2px solid #d4eaff;color:#fff;padding:12px 18px;border-radius:10px;font:bold 14px system-ui;cursor:pointer;box-shadow:0 3px 12px #0008}#driveBackMenu:hover{background:#246bb5}#driveSwitchCar{display:none;position:fixed;right:14px;bottom:76px;z-index:8;background:#263f70;border:1px solid #b8d9f2;color:#fff;padding:11px 14px;border-radius:10px;font-weight:bold;cursor:pointer}#driveHud{display:none;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:7;color:#fff;background:#101b2bdc;border:1px solid #8eb9df66;border-radius:14px;padding:10px 18px;text-align:center;min-width:190px;backdrop-filter:blur(8px);font-weight:bold;text-shadow:0 2px 4px #000}
 #driveSpeed{font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
 #driveWeaponArt{display:none;position:fixed;right:0;bottom:0;width:min(46vw,430px);height:min(39vh,310px);z-index:19;pointer-events:none;filter:drop-shadow(0 5px 5px #000b)}#driveWeaponArt svg{display:none;width:100%;height:100%;overflow:visible}#driveCrosshair{display:none;position:fixed;left:50%;top:50%;width:12px;height:12px;transform:translate(-50%,-50%);z-index:20;pointer-events:none}
 #driveCrosshair:before,#driveCrosshair:after{content:"";position:absolute;background:#fff;box-shadow:0 0 2px #000}
@@ -228,7 +228,7 @@ html.mobile-block #mobileNotice{display:flex}
  <path d="M216 213 Q194 203 179 218 Q168 231 182 246 L210 271 Q224 282 239 268 L258 246 L239 220Z" fill="url(#pistolHand)" stroke="#744c3b" stroke-width="4"/>
  </g>
 </svg>
-</div><div id="driveHelp">W / S: Gaz - Fren<br>A / D: Sağa - Sola direksiyon<br>SPACE: El freni / Drift<br>Mouse: Kamerayı döndür</div><div id="driveCombat"><div id="driveHp">CAN: 100 / 100</div><div id="driveWeapon">1: Hızlı enerji</div><div id="driveScore">Öldürme: 0</div><div id="driveFeed">Çatışma için arabadan in.</div></div><button id="driveExit" type="button">Arabadan in (E)</button><button id="driveBackMenu" type="button">MENÜYE DÖN</button><button id="driveSwitchCar" type="button">Drift arabasına geç</button><div id="driveHud"><div id="driveSpeed">0</div><div id="driveLabel">KM/SA</div><div id="driveCarName">Sakin sürüş</div></div>
+</div><div id="driveHelp">W / S: Gaz - Fren<br>A / D: Sağa - Sola direksiyon<br>SPACE: El freni / Drift<br>Mouse: Kamerayı döndür</div><div id="driveCombat"><div id="driveHp">CAN: 100 / 100</div><div id="driveWeapon">1: Hızlı enerji</div><div id="driveScore">Öldürme: 0</div><div id="driveFeed">Çatışma için arabadan in.</div></div><button id="driveExit" type="button">Arabadan in (E)</button><button id="driveInteriorToggle" type="button">İç açı: Kapalı (C)</button><button id="driveBackMenu" type="button">MENÜYE DÖN</button><button id="driveSwitchCar" type="button">Drift arabasına geç</button><div id="driveHud"><div id="driveSpeed">0</div><div id="driveLabel">KM/SA</div><div id="driveCarName">Sakin sürüş</div></div>
 <div id="mobileMove" aria-label="Telefon hareket kontrolleri">
 <button type="button" data-key="w" aria-label="İleri">▲</button>
 <button type="button" data-key="a" aria-label="Sola">◀</button>
@@ -1194,7 +1194,7 @@ function receiveChat(d){chatLine(d.name||'Oyuncu',d.text||'')}
 function lockDrivePointer(){if(driveActive&&!driveInCar&&driveHasWeapon&&document.pointerLockElement!==renderer.domElement){try{renderer.domElement.requestPointerLock()}catch(e){}}}
 function unlockDrivePointer(){if(document.pointerLockElement===renderer.domElement)document.exitPointerLock?.()}
 document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement===renderer.domElement){drag=false;} });
-addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target!==$('chatInput')){e.preventDefault();$('chatInput').focus();return}if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;const k=e.key===' '?' ':e.key.toLowerCase();if(k==='v'&&!e.repeat){e.preventDefault();if(voiceOn)setPtt(true);else toggleVoice().then(()=>{if(voiceOn)setPtt(true)});return}if(driveActive&&k===' ')e.preventDefault();keys[k]=true;if(driveActive&&!driveInCar&&(k==='1'||k==='2')){driveWeapon=Number(k);driveHasWeapon=true;driveFirstPerson=true;if(driveFpRig)updateDriveFPRig();showDriveWeapon(true);updateDriveCombatUI();lockDrivePointer();msg(driveWeapon===1?'Tüfek seçildi.':'Tabanca seçildi.')}if(driveActive&&k==='g'&&!e.repeat&&!driveInCar){toggleDriveWeapon();return}if(k==='e'&&!e.repeat){if(driveActive){driveInCar=!driveInCar;placeDriver(me,driveInCar);showDriveWeapon(!driveInCar);if(driveInCar)unlockDrivePointer();else lockDrivePointer();$('driveHelp').innerHTML=driveInCar?'W / S: Gaz - Fren<br>A / D: Sağa - Sola direksiyon<br>SPACE: El freni / Drift<br>E: Arabadan in<br>Mouse: Kamerayı döndür':'W / S: İleri - Geri<br>A / D: Sola - Sağa yürü<br>1: AK-47 tarzı tüfek · 2: Glock 17 tarzı tabanca<br>G: Silahı gizle / çıkar<br>Sol tık: Ateş et<br>E: Arabaya bin<br>Mouse: Kamerayı döndür';$('driveExit').textContent=driveInCar?'Arabadan in (E)':'Arabaya bin (E)';msg(driveInCar?'Arabaya bindin.':'Arabadan indin.');}else sitToggle()}});
+addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target!==$('chatInput')){e.preventDefault();$('chatInput').focus();return}if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;const k=e.key===' '?' ':e.key.toLowerCase();if(k==='v'&&!e.repeat){e.preventDefault();if(voiceOn)setPtt(true);else toggleVoice().then(()=>{if(voiceOn)setPtt(true)});return}if(driveActive&&k===' ')e.preventDefault();keys[k]=true;if(driveActive&&k==='c'&&!e.repeat){toggleDriveInteriorView();return}if(driveActive&&!driveInCar&&(k==='1'||k==='2')){driveWeapon=Number(k);driveHasWeapon=true;driveFirstPerson=true;if(driveFpRig)updateDriveFPRig();showDriveWeapon(true);updateDriveCombatUI();lockDrivePointer();msg(driveWeapon===1?'Tüfek seçildi.':'Tabanca seçildi.')}if(driveActive&&k==='g'&&!e.repeat&&!driveInCar){toggleDriveWeapon();return}if(k==='e'&&!e.repeat){if(driveActive){driveInCar=!driveInCar;placeDriver(me,driveInCar);showDriveWeapon(!driveInCar);setDriveInteriorView(false);if(driveInCar)unlockDrivePointer();else lockDrivePointer();$('driveHelp').innerHTML=driveInCar?'W / S: Gaz - Fren<br>A / D: Sağa - Sola direksiyon<br>SPACE: El freni / Drift<br>E: Arabadan in<br>Mouse: Kamerayı döndür':'W / S: İleri - Geri<br>A / D: Sola - Sağa yürü<br>1: AK-47 tarzı tüfek · 2: Glock 17 tarzı tabanca<br>G: Silahı gizle / çıkar<br>Sol tık: Ateş et<br>E: Arabaya bin<br>Mouse: Kamerayı döndür';$('driveExit').textContent=driveInCar?'Arabadan in (E)':'Arabaya bin (E)';msg(driveInCar?'Arabaya bindin.':'Arabadan indin.');}else sitToggle()}});
 addEventListener('keyup',e=>{const k=e.key===' '?' ':e.key.toLowerCase();keys[k]=false;if(k==='v')setPtt(false)});
 let drag=false,lx=0,ly=0;
 let sx=0,sy=0;const ray=new THREE.Raycaster(),mv=new THREE.Vector2();
@@ -1232,7 +1232,7 @@ function updateAvatars(){for(let i=0;i<avatars.length;i++){if(i===me)continue;co
 const look=new THREE.Vector3();
 /* ---------- SEHIR SURUS MODU ---------- */
 const driveCars=[],driveTargets=[],driveKeys={};
-let driveActive=false,driveInCar=true,driveYaw=0,drivePitch=.18,driveLastSend=0,driveLastTime=0,driveWorld=[],driveObstacles=[],driveSavedVisibility=[],driveHasWeapon=true,driveFirstPerson=false,driveDroppedProp=null;
+let driveActive=false,driveInCar=true,driveYaw=0,drivePitch=.18,driveLastSend=0,driveLastTime=0,driveWorld=[],driveObstacles=[],driveSavedVisibility=[],driveHasWeapon=true,driveFirstPerson=false,driveInteriorView=false,driveCameraBaseYaw=0,driveDroppedProp=null;
 let driveHP=Array(5).fill(100),driveKills=Array(5).fill(0),drivePositions=Array(5).fill(null),driveHitTimes=Array(5).fill(0),driveWeapon=1,driveFeed='Çatışma için arabadan in.';
 let driveFpRig=null,driveFpGun=null,driveMuzzleFlash=null,driveMuzzleLight=null,driveMuzzleTimer=0,driveEngineOsc=null,driveEngineGain=null,driveEngineFilter=null,driveEngineAudio=null,driveAccelAudio=null,drivePrevEngineSpeed=0,driveShotOnDown=false,driveAutoFireTimer=null;
 const carSpecs={calm:{name:'Sakin sürüş',max:33.333333,accel:20,brake:24,grip:8,steer:1.55,drag:1.7,color:0x263f70},drift:{name:'Drift',max:66.667,accel:28,brake:22,grip:2.4,steer:2.05,drag:0.45,color:0xc52f3b}};
@@ -1262,6 +1262,14 @@ function makeCar(type){
   const cap=new THREE.Mesh(new THREE.CylinderGeometry(.095,.095,.275,12),mat(0x343b44,.3,.8));cap.rotation.z=Math.PI/2;w.add(cap);
   g.add(w);g.userData.wheels.push(w);
  }
+ // Sürücü kokpiti: ön konsol, gösterge paneli ve direksiyon.
+ const dashMat=mat(0x171d24,.82,.08),trimMat=mat(0x59636d,.45,.35),screenMat=new THREE.MeshStandardMaterial({color:0x172b35,emissive:0x163d52,emissiveIntensity:.7,roughness:.3});
+ addBox(g,width*.82,.22,.42,0x171d24,0,1.08,.67,dashMat);
+ addBox(g,.48,.13,.035,0x263746,-.42,1.23,.55,trimMat);
+ addBox(g,.30,.10,.025,0x1a3444,-.42,1.235,.525,screenMat);
+ const steering=new THREE.Mesh(new THREE.TorusGeometry(.27,.035,10,32),trimMat);steering.position.set(-.42,1.27,.34);g.add(steering);
+ const steeringHub=new THREE.Mesh(new THREE.CylinderGeometry(.065,.065,.07,16),dashMat);steeringHub.rotation.x=Math.PI/2;steeringHub.position.set(-.42,1.27,.34);g.add(steeringHub);
+ for(const side of[-1,1]){addBox(g,.58,.16,.68,0x202a34,side*.42,.78,-.55);addBox(g,.58,.65,.14,0x202a34,side*.42,1.12,-.82)}
  // Ön cam ve arka cam yüzeyleri.
  const windshield=addBox(g,width*.73,.42,.045,0x243e50,0,1.35,.57,darkGlass);windshield.rotation.x=-.16;
  const rearGlass=addBox(g,width*.72,.38,.045,0x243e50,0,1.34,-.91,darkGlass);rearGlass.rotation.x=.2;
@@ -1503,6 +1511,16 @@ function fireDriveShot(){
 function setDriverAvatar(slot,look){const av=slot===me?player:avatars[slot];if(!av)return;if(look)setLook(av,look);av.visible=true;av.scale.setScalar(.42);av.position.set(-.42,.38,.12);av.rotation.set(0,0,0);av.userData.fixed=true;av.userData.l.forEach(q=>q.rotation.x=0);av.userData.a.forEach(q=>q.rotation.x=0)}
 function placeDriver(slot,inCar){const av=slot===me?player:avatars[slot],car=driveCars[slot];if(!av||!car)return;const fx=Math.sin(car.rotation.y),fz=Math.cos(car.rotation.y),sx=Math.cos(car.rotation.y),sz=-Math.sin(car.rotation.y);if(inCar){av.scale.setScalar(.42);av.position.set(car.position.x-fx*.05-sx*.42,.38,car.position.z-fz*.05-sz*.42);av.rotation.y=car.rotation.y;av.visible=true;}else{av.scale.setScalar(1);av.position.set(car.position.x+sx*2.2,.02,car.position.z+sz*2.2);av.rotation.y=car.rotation.y;av.visible=true;av.userData.fixed=false;}}
 function switchDriveCar(slot,type){const old=driveCars[slot];if(!old||!driveActive)return;const pos=old.position.clone(),rot=old.rotation.y,wasIn=slot===me&&driveInCar;scene.remove(old);const next=makeCar(type);next.position.copy(pos);next.rotation.y=rot;next.userData.speed=old.userData.speed||0;next.userData.vx=old.userData.vx||0;next.userData.vz=old.userData.vz||0;scene.add(next);driveCars[slot]=next;if(slot===me){$('driveCarName').textContent=carSpecs[type].name;if(wasIn)placeDriver(slot,true)}else if(avatars[slot])placeDriver(slot,true);return next;}
+function setDriveInteriorView(on){
+ driveInteriorView=!!on&&driveActive&&driveInCar;
+ player.visible=!driveInteriorView;
+ $('driveInteriorToggle').textContent=driveInteriorView?'İç açı: Açık (C)':'İç açı: Kapalı (C)';
+}
+function toggleDriveInteriorView(){
+ if(!driveActive||!driveInCar){msg('İç açı için önce arabaya binmelisin.');return;}
+ setDriveInteriorView(!driveInteriorView);
+}
+$('driveInteriorToggle').addEventListener('click',toggleDriveInteriorView);
 function startDriving(packet=null){
  unlockDrivePointer();
  if(driveActive)return;if(packet?.names)L.names=packet.names.slice(0,5);driveActive=true;started=true;mode='drive';
@@ -1510,7 +1528,7 @@ function startDriving(packet=null){
  driveSavedVisibility=scene.children.map(o=>[o,o.visible]);for(const[o]of driveSavedVisibility)o.visible=false;
  buildCity();
  const count=5,vehicles=packet?.vehicles||L.vehicle||['calm','calm','calm','calm','calm'],looks=packet?.looks||L.look||[];
- driveHP=Array(5).fill(100);driveKills=Array(5).fill(0);drivePositions=Array(5).fill(null);driveHitTimes=Array(5).fill(0);driveWeapon=1;driveHasWeapon=true;driveFirstPerson=false;if(driveDroppedProp){scene.remove(driveDroppedProp);driveDroppedProp=null;}driveFeed='Çatışma için arabadan in.';
+ driveHP=Array(5).fill(100);driveKills=Array(5).fill(0);drivePositions=Array(5).fill(null);driveHitTimes=Array(5).fill(0);driveWeapon=1;driveHasWeapon=true;driveFirstPerson=false;driveInteriorView=false;if(driveDroppedProp){scene.remove(driveDroppedProp);driveDroppedProp=null;}driveFeed='Çatışma için arabadan in.';
  for(let i=0;i<count;i++){
   const occupied=i===me||!!packet?.names?.[i]||L.type?.[i]==='human';if(!occupied)continue;
   const type=vehicles[i]==='drift'?'drift':'calm',car=makeCar(type);const x=(i%3-1)*5.5,z=(i<3?4.0:-4.0);car.position.set(x,.0,z);car.rotation.y=i%2?Math.PI:0;scene.add(car);driveCars[i]=car;driveTargets[i]={x,z,r:car.rotation.y,onFoot:false,px:x,pz:z};drivePositions[i]={x,z,onFoot:false};
@@ -1520,7 +1538,7 @@ function startDriving(packet=null){
  else{for(let i=0;i<count;i++)if(driveCars[i])driveCars[i].userData.type=vehicles[i]==='drift'?'drift':'calm'}
  setDriverAvatar(me,packet?.looks?.[me]||myLook());driveInCar=true;placeDriver(me,true);ensureDriveFPRig();showDriveWeapon(false);
  $('lobby').style.display='none';$('game').style.display='none';$('ui').style.display='none';$('help').style.display='none';$('chatPanel').style.display='block';$('driveCombat').style.display='block';$('driveHud').style.display='block';$('driveSwitchCar').style.display='block';$('driveHelp').style.display='block';$('driveExit').style.display='block';$('driveBackMenu').style.display='block';$('driveExit').textContent='Arabadan in (E)';$('driveCarName').textContent=carSpecs[driveCars[me].userData.type].name;$('driveSwitchCar').textContent=driveCars[me].userData.type==='drift'?'Sakin arabaya geç':'Drift arabasına geç';
- $('tip').textContent='Şehirde sürüş modundasın.';$('driveHelp').innerHTML='W / S: Gaz - Fren<br>A / D: Direksiyon<br>SPACE: El freni / Drift<br>E: Arabadan in<br>Arabadan inince 1: AK-47 · 2: Glock 17<br>G: Silahı gizle / çıkar · Sol tık: Ateş et<br>Mouse: Kamerayı döndür';driveYaw=driveCars[me].rotation.y;updateDriveCombatUI();drivePitch=.18;driveLastTime=performance.now();msg('Şehir sürüşü başladı.');
+ $('tip').textContent='Şehirde sürüş modundasın.';$('driveHelp').innerHTML='W / S: Gaz - Fren<br>A / D: Direksiyon<br>SPACE: El freni / Drift<br>E: Arabadan in<br>Arabadan inince 1: AK-47 · 2: Glock 17<br>G: Silahı gizle / çıkar · Sol tık: Ateş et<br>Mouse: Kamerayı döndür';driveYaw=driveCars[me].rotation.y;driveCameraBaseYaw=driveYaw;setDriveInteriorView(false);$('driveInteriorToggle').style.display='block';updateDriveCombatUI();drivePitch=.08;driveLastTime=performance.now();msg('Şehir sürüşü başladı.');
 }
 function updateDrive(dt){
  if(!driveActive)return;
@@ -1544,8 +1562,15 @@ function updateDrive(dt){
  for(const w of u.wheels)w.rotation.x-=u.speed*dt*1.8;
  // Sürücü avatarı ön koltukta görünür; aynı saç/kıyafet/ten modeli korunur.
  placeDriver(me,true);
- const camYaw=car.rotation.y+driveYaw;const desired=new THREE.Vector3(car.position.x-Math.sin(camYaw)*10,4.8+drivePitch*5,car.position.z-Math.cos(camYaw)*10);
- camera.position.lerp(desired,Math.min(1,dt*4));camera.lookAt(car.position.x,1.0,car.position.z);
+ if(driveInteriorView){
+  // Kamera sürücü koltuğunda; araç yönü ve fareyle bakış açısı birlikte çalışır.
+  const eye=car.localToWorld(new THREE.Vector3(-.42,1.48,.02));
+  camera.position.copy(eye);camera.up.set(0,1,0);camera.rotation.order='YXZ';
+  camera.rotation.set(drivePitch,car.rotation.y+(driveYaw-driveCameraBaseYaw)+Math.PI,0,'YXZ');
+ }else{
+  const camYaw=car.rotation.y+driveYaw;const desired=new THREE.Vector3(car.position.x-Math.sin(camYaw)*10,4.8+drivePitch*5,car.position.z-Math.cos(camYaw)*10);
+  camera.position.lerp(desired,Math.min(1,dt*4));camera.lookAt(car.position.x,1.0,car.position.z);
+ }
  $('driveSpeed').textContent=String(Math.round(Math.abs(u.speed)*3.6));
 }
 function syncDriveCars(){
