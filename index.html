@@ -1641,8 +1641,10 @@ function applyCockpitAvatarPose(on){
   g.rotation.x=on?-Math.PI/2:0;
   // Kolları omuzdan direksiyon halkasına kadar uzat; avatar ölçeği .42 olduğundan uzama telafi edilir.
   g.scale.set(1,on?2.08:1,1);
-  // Direksiyon çevrildikçe bilek/kol açısı da küçük ölçüde eşlik etsin.
-  g.rotation.z=on?((i===0?.10:-.10)+steer*(i===0?-.24:.24)):0;
+  // İki kol birbirinden açılıp kapanmaz; direksiyon hangi yöne dönüyorsa
+  // ikisi de aynı açıda onunla birlikte döner.
+  const wheelAngle=driveCars[me]?.userData.steeringRig?.rotation.z||0;
+  g.rotation.z=on?wheelAngle:0;
   if(on&&!g.userData.cockpitHand){
    const hand=new THREE.Mesh(new THREE.SphereGeometry(.095,12,10),player.userData.m.skin);
    hand.scale.set(1.12,.72,.88);hand.position.set(0,-.88,0);hand.castShadow=true;g.add(hand);
