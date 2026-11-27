@@ -1338,10 +1338,10 @@ function makeCar(type){
   const joint=new THREE.Mesh(new THREE.SphereGeometry(r,12,10),material);joint.position.copy(end);g.add(joint);
  };
  for(const [sx,footX] of [[-.16,-.58],[.16,-.28]]){
-  const hip=[-.42+sx,.78,-.28],knee=[-.42+sx,.70,.02],ankle=[footX,.68,.39];
+  const hip=[-.42+sx,.94,-.28],knee=[-.42+sx,.90,.02],ankle=[footX,.85,.39];
   makeLimb(hip,knee,.105,trouserMat);makeLimb(knee,ankle,.075,trouserMat);
-  const shoe=new THREE.Mesh(new THREE.SphereGeometry(.13,16,12),shoeMat);shoe.scale.set(1.05,.55,1.55);shoe.position.set(footX,.665,.48);shoe.rotation.x=-.10;g.add(shoe);
-  const sole=new THREE.Mesh(new THREE.BoxGeometry(.22,.035,.32),rubber);sole.position.set(footX,.60,.49);g.add(sole);
+  const shoe=new THREE.Mesh(new THREE.SphereGeometry(.13,16,12),shoeMat);shoe.scale.set(1.05,.55,1.55);shoe.position.set(footX,.84,.48);shoe.rotation.x=-.10;g.add(shoe);
+  const sole=new THREE.Mesh(new THREE.BoxGeometry(.22,.035,.32),rubber);sole.position.set(footX,.79,.49);g.add(sole);
  }
  // Ön cam ve arka cam yüzeyleri.
  const windshield=addBox(g,width*.90,.72,.035,0x243e50,0,1.38,.59,windshieldMat);windshield.rotation.x=-.12;
