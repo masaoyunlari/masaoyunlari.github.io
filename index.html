@@ -1576,6 +1576,8 @@ $('driveInteriorToggle').addEventListener('click',toggleDriveInteriorView);
 function startDriving(packet=null){
  unlockDrivePointer();
  if(driveActive)return;if(packet?.names)L.names=packet.names.slice(0,5);driveActive=true;started=true;mode='drive';
+ // Şehir hazırlanırken ana menü ekranda kalmasın.
+ $('lobby').style.display='none';$('game').style.display='none';$('ui').style.display='none';$('help').style.display='none';
  // Mevcut kafe sahnesini sakla; diğer oyunların hiçbir nesnesini silme/değiştirme.
  driveSavedVisibility=scene.children.map(o=>[o,o.visible]);for(const[o]of driveSavedVisibility)o.visible=false;
  buildCity();
