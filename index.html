@@ -1641,15 +1641,16 @@ function applyCockpitAvatarPose(on){
   g.rotation.x=on?-Math.PI/2:0;
   // Kolları omuzdan direksiyon halkasına kadar uzat; avatar ölçeği .42 olduğundan uzama telafi edilir.
   g.scale.set(1,on?2.08:1,1);
-  // İki kol birbirinden açılıp kapanmaz; direksiyon hangi yöne dönüyorsa
-  // ikisi de aynı açıda onunla birlikte döner.
+  // Omuz-kol hattı sabit kalır; böylece kollar sağa sola açılıp kapanmaz.
+  g.rotation.z=0;
   const wheelAngle=driveCars[me]?.userData.steeringRig?.rotation.z||0;
-  g.rotation.z=on?wheelAngle:0;
   if(on&&!g.userData.cockpitHand){
    const hand=new THREE.Mesh(new THREE.SphereGeometry(.095,12,10),player.userData.m.skin);
    hand.scale.set(1.12,.72,.88);hand.position.set(0,-.88,0);hand.castShadow=true;g.add(hand);
    g.userData.cockpitHand=hand;
   }
+  // Yalnızca elin yönü direksiyonun dönüşünü takip eder; kol sabit kalır.
+  if(g.userData.cockpitHand)g.userData.cockpitHand.rotation.z=on?wheelAngle:0;
  });
 }
 function setDriveInteriorView(on){
