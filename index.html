@@ -1268,7 +1268,7 @@ function makeCar(type){
  addBox(g,.48,.13,.035,0x263746,-.42,1.23,.55,trimMat);
  addBox(g,.30,.10,.025,0x1a3444,-.42,1.235,.525,screenMat);
  // Direksiyon ayrı bir pivot grubunda; sürüş sırasında A/D ile döndürülür.
- const steeringRig=new THREE.Group();steeringRig.position.set(-.42,1.27,.34);g.add(steeringRig);
+ const steeringRig=new THREE.Group();steeringRig.position.set(-.42,1.18,.34);g.add(steeringRig);
  const steering=new THREE.Mesh(new THREE.TorusGeometry(.27,.035,10,32),trimMat);steeringRig.add(steering);
  const steeringHub=new THREE.Mesh(new THREE.CylinderGeometry(.065,.065,.07,16),dashMat);steeringHub.rotation.x=Math.PI/2;steeringRig.add(steeringHub);
  const spokeMat=trimMat;
@@ -1527,7 +1527,7 @@ function fireDriveShot(){
  const target=obj?.userData?.seat;if(Number.isInteger(target))sendDriveHit(target);
 }
 function setDriverAvatar(slot,look){const av=slot===me?player:avatars[slot];if(!av)return;if(look)setLook(av,look);av.visible=true;av.scale.setScalar(.42);av.position.set(-.42,.38,.12);av.rotation.set(0,0,0);av.userData.fixed=true;av.userData.l.forEach(q=>q.rotation.x=0);av.userData.a.forEach(q=>q.rotation.x=0)}
-function placeDriver(slot,inCar){const av=slot===me?player:avatars[slot],car=driveCars[slot];if(!av||!car)return;const fx=Math.sin(car.rotation.y),fz=Math.cos(car.rotation.y),sx=Math.cos(car.rotation.y),sz=-Math.sin(car.rotation.y);if(inCar){av.scale.setScalar(.42);av.position.set(car.position.x-fx*.05-sx*.42,.38,car.position.z-fz*.05-sz*.42);av.rotation.y=car.rotation.y;av.visible=true;}else{av.scale.setScalar(1);av.position.set(car.position.x+sx*2.2,.02,car.position.z+sz*2.2);av.rotation.y=car.rotation.y;av.visible=true;av.userData.fixed=false;}}
+function placeDriver(slot,inCar){const av=slot===me?player:avatars[slot],car=driveCars[slot];if(!av||!car)return;const fx=Math.sin(car.rotation.y),fz=Math.cos(car.rotation.y),sx=Math.cos(car.rotation.y),sz=-Math.sin(car.rotation.y);if(inCar){av.scale.setScalar(.42);av.position.set(car.position.x-fx*.05-sx*.42,.38,car.position.z-fz*.05-sz*.42);av.rotation.y=car.rotation.y;av.visible=!(slot===me&&driveInteriorView);}else{av.scale.setScalar(1);av.position.set(car.position.x+sx*2.2,.02,car.position.z+sz*2.2);av.rotation.y=car.rotation.y;av.visible=true;av.userData.fixed=false;}}
 function switchDriveCar(slot,type){const old=driveCars[slot];if(!old||!driveActive)return;const pos=old.position.clone(),rot=old.rotation.y,wasIn=slot===me&&driveInCar;scene.remove(old);const next=makeCar(type);next.position.copy(pos);next.rotation.y=rot;next.userData.speed=old.userData.speed||0;next.userData.vx=old.userData.vx||0;next.userData.vz=old.userData.vz||0;scene.add(next);driveCars[slot]=next;if(slot===me){if(driveInteriorView&&next.userData.cabin)next.userData.cabin.visible=false;$('driveCarName').textContent=carSpecs[type].name;if(wasIn)placeDriver(slot,true)}else if(avatars[slot])placeDriver(slot,true);return next;}
 function setDriveInteriorView(on){
  driveInteriorView=!!on&&driveActive&&driveInCar;
@@ -1587,7 +1587,7 @@ function updateDrive(dt){
  if(driveInteriorView){
   // Kamera göz hizasında ve ön cama biraz daha yakın; yol görüşü açık tutulur.
   car.updateMatrixWorld(true);
-  const eye=car.localToWorld(new THREE.Vector3(-.42,1.43,-.42));
+  const eye=car.localToWorld(new THREE.Vector3(-.42,1.47,-.58));
   camera.position.copy(eye);camera.up.set(0,1,0);
   const yawOffset=driveYaw-driveCameraBaseYaw;
   const pitch=Math.max(-.24,Math.min(.24,drivePitch-.10));
