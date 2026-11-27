@@ -1641,16 +1641,21 @@ function applyCockpitAvatarPose(on){
   g.rotation.x=on?-Math.PI/2:0;
   // Kolları omuzdan direksiyon halkasına kadar uzat; avatar ölçeği .42 olduğundan uzama telafi edilir.
   g.scale.set(1,on?2.08:1,1);
-  // Omuz-kol hattı sabit kalır; böylece kollar sağa sola açılıp kapanmaz.
-  g.rotation.z=0;
-  const wheelAngle=driveCars[me]?.userData.steeringRig?.rotation.z||0;
+  // Önceki gibi kollar direksiyon hareketiyle hafifçe açılıp kapanır.
+  g.rotation.z=on?((i===0?.10:-.10)+steer*(i===0?-.24:.24)):0;
   if(on&&!g.userData.cockpitHand){
-   const hand=new THREE.Mesh(new THREE.SphereGeometry(.095,12,10),player.userData.m.skin);
-   hand.scale.set(1.12,.72,.88);hand.position.set(0,-.88,0);hand.castShadow=true;g.add(hand);
+   const hand=new THREE.Group();hand.position.set(0,-.88,0);g.add(hand);
+   // Elin dış yüzü (el sırtı) sürücü kamerasına bakar.
+   const palm=new THREE.Mesh(new THREE.BoxGeometry(.16,.18,.025),player.userData.m.skin);
+   palm.rotation.x=-Math.PI/2;palm.castShadow=true;hand.add(palm);
+   for(let f=0;f<4;f++){
+    const finger=new THREE.Mesh(new THREE.BoxGeometry(.032,.085,.022),player.userData.m.skin);
+    finger.position.set((f-1.5)*.039,-.105,0);finger.rotation.x=-Math.PI/2;finger.castShadow=true;hand.add(finger);
+   }
+   const thumb=new THREE.Mesh(new THREE.BoxGeometry(.045,.095,.025),player.userData.m.skin);
+   thumb.position.set(.095,-.015,0);thumb.rotation.z=-.55;thumb.rotation.x=-Math.PI/2;thumb.castShadow=true;hand.add(thumb);
    g.userData.cockpitHand=hand;
   }
-  // Yalnızca elin yönü direksiyonun dönüşünü takip eder; kol sabit kalır.
-  if(g.userData.cockpitHand)g.userData.cockpitHand.rotation.z=on?wheelAngle:0;
  });
 }
 function setDriveInteriorView(on){
