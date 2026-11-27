@@ -1246,7 +1246,19 @@ function makeCar(type){
  addBox(g,width,.48,length,spec.color,0,.68,0,paint);
  addBox(g,width*.94,.22,length*.42,spec.color,0,.98,-.05,paint);
  const cabin=addBox(g,width*.78,.62,length*(drift?.43:.48),0x172735,0,1.31,-.18,darkGlass);
- const roof=addBox(g,width*.8,.10,.13,spec.color,0,1.66,-.05,paint);
+ const roof=addBox(g,width*.82,.12,1.48,spec.color,0,1.76,-.20,paint);
+ // Kapalı tavanlı gerçek kabin hissi: ön cam çerçevesi, yan camlar ve kapı üstleri.
+ const pillarMat=mat(0x18232d,.52,.28);
+ for(const side of[-1,1]){
+  const pillar=new THREE.Mesh(new THREE.BoxGeometry(.085,.66,.09),pillarMat);
+  pillar.position.set(side*width*.39,1.43,.53);pillar.rotation.x=-.10;g.add(pillar);
+  const rearPillar=new THREE.Mesh(new THREE.BoxGeometry(.09,.62,.10),pillarMat);
+  rearPillar.position.set(side*width*.39,1.43,-.91);rearPillar.rotation.x=.12;g.add(rearPillar);
+  // Yan camlar, koyu ama yarı saydam; sürücü dışarıyı görebilir.
+  const sideGlass=new THREE.Mesh(new THREE.BoxGeometry(.025,.48,1.28),windshieldMat);
+  sideGlass.position.set(side*width*.39,1.43,-.18);g.add(sideGlass);
+  addBox(g,.10,.13,1.42,0x202a34,side*(width*.43),1.02,-.16,cockpitMat);
+ }
  // Kaput, bagaj ve sportif tampon ayrıntıları.
  addBox(g,width*.84,.07,length*.25,spec.color,0,.97,.72,paint);
  addBox(g,width*.86,.08,.25,0x171b22,0,.55,2.02);
@@ -1550,7 +1562,7 @@ function switchDriveCar(slot,type){const old=driveCars[slot];if(!old||!driveActi
 function setDriveInteriorView(on){
  driveInteriorView=!!on&&driveActive&&driveInCar;
  const localCar=driveCars[me];if(localCar?.userData.cabin)localCar.userData.cabin.visible=!driveInteriorView;
- if(localCar?.userData.roof)localCar.userData.roof.visible=!driveInteriorView;
+ if(localCar?.userData.roof)localCar.userData.roof.visible=true;
  player.visible=!driveInteriorView;
  $('driveInteriorToggle').textContent=driveInteriorView?'İç açı: Açık (C)':'İç açı: Kapalı (C)';
 }
