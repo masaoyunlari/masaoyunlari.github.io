@@ -1285,6 +1285,24 @@ function makeCar(type){
   cuff.rotation.z=side*Math.PI/2;cuff.position.set(side*.29,-.085,-.015);steeringRig.add(cuff);
  }
  g.userData.steeringRig=steeringRig;
+ // Açık tavanlı, üst yarısı kesilmiş kokpit: gövde yanları ve alt kabin korunur.
+ const cockpitMat=mat(0x202a34,.78,.16),seatMat=mat(0x111820,.9,.04),metalMat=mat(0x8c969e,.42,.65);
+ addBox(g,width*.78,.30,length*.43,0x202a34,0,.99,-.18,cockpitMat); // alçak kokpit tabanı
+ for(const side of[-1,1]){
+  addBox(g,.12,.42,length*.43,0x202a34,side*(width*.39),1.16,-.18,cockpitMat); // kesilmiş yan gövde
+  addBox(g,.48,.14,.12,0x202a34,side*.42,.91,-.55,seatMat); // koltuk yan desteği
+ }
+ addBox(g,.76,.16,.14,0x202a34,0,1.10,-.83,cockpitMat); // arka kokpit duvarı
+ // Koltuk minderi ve sırtlığı.
+ addBox(g,.62,.13,.62,0x171d24,-.42,.91,-.48,seatMat);
+ const seatBack=addBox(g,.62,.68,.14,0x171d24,-.42,1.20,-.78,seatMat);seatBack.rotation.x=-.10;
+ // Ayak boşluğu ve üç ayrı pedal (gaz, fren, debriyaj).
+ addBox(g,.72,.08,.52,0x10161c,-.42,.76,.38,seatMat);
+ for(const [px,pz,angle] of [[-.68,.58,-.12],[-.43,.60,-.04],[-.18,.58,.10]]){
+  const pedal=new THREE.Group();pedal.position.set(px,.79,pz);pedal.rotation.x=-.28;pedal.rotation.z=angle;g.add(pedal);
+  const arm=new THREE.Mesh(new THREE.BoxGeometry(.035,.22,.045),metalMat);arm.position.y=.10;pedal.add(arm);
+  const pad=new THREE.Mesh(new THREE.BoxGeometry(.13,.055,.10),new THREE.MeshStandardMaterial({color:0x343d46,roughness:.72,metalness:.25}));pad.position.set(0,.21,.015);pedal.add(pad);
+ }
  for(const side of[-1,1]){addBox(g,.58,.16,.68,0x202a34,side*.42,.78,-.55);addBox(g,.58,.65,.14,0x202a34,side*.42,1.12,-.82)}
  // Ön cam ve arka cam yüzeyleri.
  const windshieldMat=new THREE.MeshStandardMaterial({color:0x243e50,transparent:true,opacity:.10,roughness:.12,metalness:.08,depthWrite:false,side:THREE.DoubleSide});
