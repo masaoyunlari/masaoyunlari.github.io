@@ -1350,6 +1350,9 @@ function makeCar(type){
   const armStart=new THREE.Vector3(side*.40,-.31,-.015),armEnd=new THREE.Vector3(side*.235,-.015,.02),armDelta=armEnd.clone().sub(armStart);
   const forearm=new THREE.Mesh(new THREE.CylinderGeometry(.065,.085,armDelta.length(),12),sleeveMat);
   forearm.position.copy(armStart.clone().add(armEnd).multiplyScalar(.5));forearm.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),armDelta.normalize());steeringRig.add(forearm);
+  // Kolun karaktere/kameraya bakan (-Z) yüzünde ince kumaş yüzeyi.
+  const armFacing=new THREE.Mesh(new THREE.BoxGeometry(.064,armDelta.length()*.72,.009),mat(0x303b47,.9,.02));
+  armFacing.position.set(forearm.position.x,forearm.position.y,-.078);armFacing.quaternion.copy(forearm.quaternion);steeringRig.add(armFacing);
   const hand=new THREE.Mesh(new THREE.SphereGeometry(.078,14,12),gloveMat);
   hand.scale.set(1.05,.82,.78);hand.position.set(side*.205,.015,.025);steeringRig.add(hand);
   const cuff=new THREE.Mesh(new THREE.CylinderGeometry(.052,.06,.12,12),gloveMat);
