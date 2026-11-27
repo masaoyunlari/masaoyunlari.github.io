@@ -1291,34 +1291,58 @@ function makeCar(type){
   const spoke=new THREE.Mesh(new THREE.BoxGeometry(.035,.22,.035),spokeMat);
   spoke.position.set(Math.sin(a)*.12,Math.cos(a)*.12,0);spoke.rotation.z=-a;steeringRig.add(spoke);
  }
- // Sürücünün iki eli direksiyonun yanlarında görünür.
- const gloveMat=mat(0x252b32,.75,.12);
+ // Direksiyonu kavrayan eller ve ön kollar.
+ const gloveMat=mat(0x252b32,.75,.12),sleeveMat=mat(0x202a35,.9,.02);
  for(const side of [-1,1]){
-  const hand=new THREE.Mesh(new THREE.SphereGeometry(.075,12,10),gloveMat);
-  hand.scale.set(1.05,.82,.72);hand.position.set(side*.205,.015,.025);steeringRig.add(hand);
-  const cuff=new THREE.Mesh(new THREE.CylinderGeometry(.052,.06,.14,10),gloveMat);
+  const armStart=new THREE.Vector3(side*.40,-.31,-.015),armEnd=new THREE.Vector3(side*.235,-.015,.02),armDelta=armEnd.clone().sub(armStart);
+  const forearm=new THREE.Mesh(new THREE.CylinderGeometry(.065,.085,armDelta.length(),12),sleeveMat);
+  forearm.position.copy(armStart.clone().add(armEnd).multiplyScalar(.5));forearm.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),armDelta.normalize());steeringRig.add(forearm);
+  const hand=new THREE.Mesh(new THREE.SphereGeometry(.078,14,12),gloveMat);
+  hand.scale.set(1.05,.82,.78);hand.position.set(side*.205,.015,.025);steeringRig.add(hand);
+  const cuff=new THREE.Mesh(new THREE.CylinderGeometry(.052,.06,.12,12),gloveMat);
   cuff.rotation.z=side*Math.PI/2;cuff.position.set(side*.29,-.085,-.015);steeringRig.add(cuff);
  }
  g.userData.steeringRig=steeringRig;
- // Açık tavanlı, üst yarısı kesilmiş kokpit: gövde yanları ve alt kabin korunur.
+ // Kabin altı: kalın kutu yerine ince taban, yumuşak kenarlı halı ve alçak eşikler.
  const seatMat=mat(0x111820,.9,.04),metalMat=mat(0x8c969e,.42,.65);
- addBox(g,width*.78,.30,length*.43,0x202a34,0,.99,-.18,cockpitMat); // alçak kokpit tabanı
+ const floorShape=new THREE.Shape();
+ floorShape.moveTo(-.58,-.72);floorShape.quadraticCurveTo(-.66,-.72,-.66,-.60);
+ floorShape.lineTo(-.66,.68);floorShape.quadraticCurveTo(-.66,.78,-.54,.78);
+ floorShape.lineTo(.54,.78);floorShape.quadraticCurveTo(.66,.78,.66,.66);
+ floorShape.lineTo(.66,-.60);floorShape.quadraticCurveTo(.66,-.72,.54,-.72);floorShape.closePath();
+ const floorMat=new THREE.MeshStandardMaterial({color:0x171d24,roughness:.96});
+ const floor=new THREE.Mesh(new THREE.ShapeGeometry(floorShape),floorMat);floor.rotation.x=-Math.PI/2;floor.position.set(-.42,.805,-.02);floor.receiveShadow=true;g.add(floor);
+ // Kapı içleri ve eşikler ince tutulur; sürücünün ayak alanını kapatmaz.
  for(const side of[-1,1]){
-  addBox(g,.12,.42,length*.43,0x202a34,side*(width*.39),1.16,-.18,cockpitMat); // kesilmiş yan gövde
-  addBox(g,.48,.14,.12,0x202a34,side*.42,.91,-.55,seatMat); // koltuk yan desteği
+  const sill=new THREE.Mesh(new THREE.BoxGeometry(.10,.18,1.55),cockpitMat);sill.position.set(side*.78,.91,-.12);g.add(sill);
+  const sillTrim=new THREE.Mesh(new THREE.BoxGeometry(.035,.035,1.42),metalMat);sillTrim.position.set(side*.78,1.015,-.12);g.add(sillTrim);
  }
- addBox(g,.76,.16,.14,0x202a34,0,1.10,-.83,cockpitMat); // arka kokpit duvarı
- // Koltuk minderi ve sırtlığı.
- addBox(g,.62,.13,.62,0x171d24,-.42,.91,-.48,seatMat);
- const seatBack=addBox(g,.62,.68,.14,0x171d24,-.42,1.20,-.78,seatMat);seatBack.rotation.x=-.10;
- // Ayak boşluğu ve üç ayrı pedal (gaz, fren, debriyaj).
- addBox(g,.72,.08,.52,0x10161c,-.42,.76,.38,seatMat);
+ // Koltuk minderi, sırtlık ve baş desteği.
+ const cushion=new THREE.Mesh(new THREE.BoxGeometry(.64,.14,.62),seatMat);cushion.position.set(-.42,.91,-.48);g.add(cushion);
+ const seatBack=new THREE.Mesh(new THREE.BoxGeometry(.64,.66,.16),seatMat);seatBack.position.set(-.42,1.22,-.78);seatBack.rotation.x=-.10;g.add(seatBack);
+ const headRest=new THREE.Mesh(new THREE.SphereGeometry(.19,16,12),seatMat);headRest.scale.set(1,.72,.58);headRest.position.set(-.42,1.59,-.79);g.add(headRest);
+ // Ayak boşluğu ve üç ayrı metal pedalı: soldan debriyaj, fren, gaz.
+ const pedalRubber=mat(0x343d46,.72,.25);
  for(const [px,pz,angle] of [[-.68,.58,-.12],[-.43,.60,-.04],[-.18,.58,.10]]){
-  const pedal=new THREE.Group();pedal.position.set(px,.79,pz);pedal.rotation.x=-.28;pedal.rotation.z=angle;g.add(pedal);
-  const arm=new THREE.Mesh(new THREE.BoxGeometry(.035,.22,.045),metalMat);arm.position.y=.10;pedal.add(arm);
-  const pad=new THREE.Mesh(new THREE.BoxGeometry(.13,.055,.10),new THREE.MeshStandardMaterial({color:0x343d46,roughness:.72,metalness:.25}));pad.position.set(0,.21,.015);pedal.add(pad);
+  const pedal=new THREE.Group();pedal.position.set(px,.82,pz);pedal.rotation.x=-.28;pedal.rotation.z=angle;g.add(pedal);
+  const arm=new THREE.Mesh(new THREE.CylinderGeometry(.018,.024,.22,10),metalMat);arm.position.y=.105;pedal.add(arm);
+  const pad=new THREE.Mesh(new THREE.BoxGeometry(.13,.045,.105),pedalRubber);pad.position.set(0,.21,.015);pad.rotation.z=-angle;pedal.add(pad);
+  for(let rib=-1;rib<=1;rib++){const line=new THREE.Mesh(new THREE.BoxGeometry(.095,.009,.012),metalMat);line.position.set(0,.235,rib*.027);pedal.add(line)}
  }
- for(const side of[-1,1]){addBox(g,.58,.16,.68,0x202a34,side*.42,.78,-.55);addBox(g,.58,.65,.14,0x202a34,side*.42,1.12,-.82)}
+ // Sürücünün iki bacağı, ayak bilekleri ve ayakkabıları; pedallara doğru uzanır.
+ const trouserMat=mat(0x202a35,.94,.02),shoeMat=mat(0x111820,.82,.08);
+ const makeLimb=(a,b,r,material)=>{
+  const start=new THREE.Vector3(...a),end=new THREE.Vector3(...b),delta=end.clone().sub(start);
+  const mesh=new THREE.Mesh(new THREE.CylinderGeometry(r*.82,r,delta.length(),12),material);
+  mesh.position.copy(start.add(end).multiplyScalar(.5));mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());mesh.castShadow=true;g.add(mesh);
+  const joint=new THREE.Mesh(new THREE.SphereGeometry(r,12,10),material);joint.position.copy(end);g.add(joint);
+ };
+ for(const [sx,footX] of [[-.16,-.58],[.16,-.28]]){
+  const hip=[-.42+sx,.78,-.28],knee=[-.42+sx,.70,.02],ankle=[footX,.68,.39];
+  makeLimb(hip,knee,.105,trouserMat);makeLimb(knee,ankle,.075,trouserMat);
+  const shoe=new THREE.Mesh(new THREE.SphereGeometry(.13,16,12),shoeMat);shoe.scale.set(1.05,.55,1.55);shoe.position.set(footX,.665,.48);shoe.rotation.x=-.10;g.add(shoe);
+  const sole=new THREE.Mesh(new THREE.BoxGeometry(.22,.035,.32),rubber);sole.position.set(footX,.60,.49);g.add(sole);
+ }
  // Ön cam ve arka cam yüzeyleri.
  const windshield=addBox(g,width*.90,.72,.035,0x243e50,0,1.38,.59,windshieldMat);windshield.rotation.x=-.12;
  g.userData.cabin=cabin;g.userData.roof=roof;g.userData.windshield=windshield;
