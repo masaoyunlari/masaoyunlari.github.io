@@ -1587,7 +1587,7 @@ function updateDrive(dt){
  if(driveInteriorView){
   // Kamera göz hizasında ve ön cama biraz daha yakın; yol görüşü açık tutulur.
   car.updateMatrixWorld(true);
-  const eye=car.localToWorld(new THREE.Vector3(-.42,1.36,-.22));
+  const eye=car.localToWorld(new THREE.Vector3(-.42,1.43,-.42));
   camera.position.copy(eye);camera.up.set(0,1,0);
   const yawOffset=driveYaw-driveCameraBaseYaw;
   const pitch=Math.max(-.24,Math.min(.24,drivePitch-.10));
