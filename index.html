@@ -1267,8 +1267,24 @@ function makeCar(type){
  addBox(g,width*.82,.22,.42,0x171d24,0,1.08,.67,dashMat);
  addBox(g,.48,.13,.035,0x263746,-.42,1.23,.55,trimMat);
  addBox(g,.30,.10,.025,0x1a3444,-.42,1.235,.525,screenMat);
- const steering=new THREE.Mesh(new THREE.TorusGeometry(.27,.035,10,32),trimMat);steering.position.set(-.42,1.27,.34);g.add(steering);
- const steeringHub=new THREE.Mesh(new THREE.CylinderGeometry(.065,.065,.07,16),dashMat);steeringHub.rotation.x=Math.PI/2;steeringHub.position.set(-.42,1.27,.34);g.add(steeringHub);
+ // Direksiyon ayrı bir pivot grubunda; sürüş sırasında A/D ile döndürülür.
+ const steeringRig=new THREE.Group();steeringRig.position.set(-.42,1.27,.34);g.add(steeringRig);
+ const steering=new THREE.Mesh(new THREE.TorusGeometry(.27,.035,10,32),trimMat);steeringRig.add(steering);
+ const steeringHub=new THREE.Mesh(new THREE.CylinderGeometry(.065,.065,.07,16),dashMat);steeringHub.rotation.x=Math.PI/2;steeringRig.add(steeringHub);
+ const spokeMat=trimMat;
+ for(const a of [0,Math.PI*2/3,Math.PI*4/3]){
+  const spoke=new THREE.Mesh(new THREE.BoxGeometry(.035,.22,.035),spokeMat);
+  spoke.position.set(Math.sin(a)*.12,Math.cos(a)*.12,0);spoke.rotation.z=-a;steeringRig.add(spoke);
+ }
+ // Sürücünün iki eli direksiyonun yanlarında görünür.
+ const gloveMat=mat(0x252b32,.75,.12);
+ for(const side of [-1,1]){
+  const hand=new THREE.Mesh(new THREE.SphereGeometry(.075,12,10),gloveMat);
+  hand.scale.set(1.05,.82,.72);hand.position.set(side*.205,.015,.025);steeringRig.add(hand);
+  const cuff=new THREE.Mesh(new THREE.CylinderGeometry(.052,.06,.14,10),gloveMat);
+  cuff.rotation.z=side*Math.PI/2;cuff.position.set(side*.29,-.085,-.015);steeringRig.add(cuff);
+ }
+ g.userData.steeringRig=steeringRig;
  for(const side of[-1,1]){addBox(g,.58,.16,.68,0x202a34,side*.42,.78,-.55);addBox(g,.58,.65,.14,0x202a34,side*.42,1.12,-.82)}
  // Ön cam ve arka cam yüzeyleri.
  const windshield=addBox(g,width*.73,.42,.045,0x243e50,0,1.35,.57,darkGlass);windshield.rotation.x=-.16;
@@ -1538,7 +1554,7 @@ function startDriving(packet=null){
  else{for(let i=0;i<count;i++)if(driveCars[i])driveCars[i].userData.type=vehicles[i]==='drift'?'drift':'calm'}
  setDriverAvatar(me,packet?.looks?.[me]||myLook());driveInCar=true;placeDriver(me,true);ensureDriveFPRig();showDriveWeapon(false);
  $('lobby').style.display='none';$('game').style.display='none';$('ui').style.display='none';$('help').style.display='none';$('chatPanel').style.display='block';$('driveCombat').style.display='block';$('driveHud').style.display='block';$('driveSwitchCar').style.display='block';$('driveHelp').style.display='block';$('driveExit').style.display='block';$('driveBackMenu').style.display='block';$('driveExit').textContent='Arabadan in (E)';$('driveCarName').textContent=carSpecs[driveCars[me].userData.type].name;$('driveSwitchCar').textContent=driveCars[me].userData.type==='drift'?'Sakin arabaya geç':'Drift arabasına geç';
- $('tip').textContent='Şehirde sürüş modundasın.';$('driveHelp').innerHTML='W / S: Gaz - Fren<br>A / D: Direksiyon<br>SPACE: El freni / Drift<br>E: Arabadan in<br>Arabadan inince 1: AK-47 · 2: Glock 17<br>G: Silahı gizle / çıkar · Sol tık: Ateş et<br>Mouse: Kamerayı döndür';driveYaw=driveCars[me].rotation.y;driveCameraBaseYaw=driveYaw;setDriveInteriorView(false);$('driveInteriorToggle').style.display='block';updateDriveCombatUI();drivePitch=.08;driveLastTime=performance.now();msg('Şehir sürüşü başladı.');
+ $('tip').textContent='Şehirde sürüş modundasın.';$('driveHelp').innerHTML='W / S: Gaz - Fren<br>A / D: Direksiyon<br>SPACE: El freni / Drift<br>E: Arabadan in<br>Arabadan inince 1: AK-47 · 2: Glock 17<br>G: Silahı gizle / çıkar · Sol tık: Ateş et<br>Mouse: Kamerayı döndür';driveYaw=driveCars[me].rotation.y;driveCameraBaseYaw=driveYaw;setDriveInteriorView(false);$('driveInteriorToggle').style.display='block';updateDriveCombatUI();drivePitch=.02;driveLastTime=performance.now();msg('Şehir sürüşü başladı.');
 }
 function updateDrive(dt){
  if(!driveActive)return;
@@ -1560,13 +1576,15 @@ function updateDrive(dt){
  car.position.x=Math.max(-425,Math.min(425,car.position.x));car.position.z=Math.max(-425,Math.min(425,car.position.z));
  if(driveObstacles.some(o=>Math.abs(car.position.x-o.x)<o.w/2+1.05&&Math.abs(car.position.z-o.z)<o.d/2+2.2)){car.position.x=oldX;car.position.z=oldZ;u.speed*=.16;u.vx=0;u.vz=0;}
  for(const w of u.wheels)w.rotation.x-=u.speed*dt*1.8;
+ // Direksiyonun açısı aracın gerçek direksiyon girdisini takip eder.
+ if(u.steeringRig)u.steeringRig.rotation.z=THREE.MathUtils.clamp(-u.steer*1.35,-.72,.72);
  // Sürücü avatarı ön koltukta görünür; aynı saç/kıyafet/ten modeli korunur.
  placeDriver(me,true);
  if(driveInteriorView){
-  // Kamera sürücü koltuğunda; araç yönü ve fareyle bakış açısı birlikte çalışır.
-  const eye=car.localToWorld(new THREE.Vector3(-.42,1.48,.02));
+  // Kamera göz hizasında ve ön cama biraz daha yakın; yol görüşü açık tutulur.
+  const eye=car.localToWorld(new THREE.Vector3(-.42,1.64,.20));
   camera.position.copy(eye);camera.up.set(0,1,0);camera.rotation.order='YXZ';
-  camera.rotation.set(drivePitch,car.rotation.y+(driveYaw-driveCameraBaseYaw)+Math.PI,0,'YXZ');
+  camera.rotation.set(Math.max(-.08,Math.min(.18,drivePitch-.12)),car.rotation.y+(driveYaw-driveCameraBaseYaw)+Math.PI,0,'YXZ');
  }else{
   const camYaw=car.rotation.y+driveYaw;const desired=new THREE.Vector3(car.position.x-Math.sin(camYaw)*10,4.8+drivePitch*5,car.position.z-Math.cos(camYaw)*10);
   camera.position.lerp(desired,Math.min(1,dt*4));camera.lookAt(car.position.x,1.0,car.position.z);
